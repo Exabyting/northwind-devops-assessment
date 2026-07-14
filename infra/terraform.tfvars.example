@@ -1,0 +1,5 @@
+# Copy to terraform.tfvars (which is gitignored) and fill in real values.
+# Do NOT commit real secrets.
+
+app_version = "1.4.0"
+# db_password = "change-me"   # once you've wired db_password up as a variable

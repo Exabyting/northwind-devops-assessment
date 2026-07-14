@@ -1,0 +1,24 @@
+# Northwind local / UAT stack.
+#
+# The site owner reports the UAT api container is "restarting over and over" after a
+# recent config change. This file is also where several hardening gaps live.
+
+services:
+  api:
+    build: ./app
+    environment:
+      # Connection string for the database.
+      DATABSE_URL: postgres://app:app@db:5432/app
+      API_KEY: sk-live-northwind-9f83a2c1baked
+      APP_VERSION: "1.4.0"
+    ports:
+      - "8000:8000"
+
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      POSTGRES_DB: app
+    ports:
+      - "5432:5432"

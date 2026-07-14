@@ -1,0 +1,12 @@
+# Prometheus scrape config — INCOMPLETE.
+#
+# There is no scrape job for the Northwind API yet, and the API does not expose a
+# /metrics endpoint. Part of the monitoring task is to make the service observable:
+# add metrics to the app, scrape them here, and wire up at least one alert rule.
+
+global:
+  scrape_interval: 15s
+
+scrape_configs: []
+# rule_files:
+#   - alerts.yml

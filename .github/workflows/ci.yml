@@ -1,0 +1,40 @@
+name: ci
+
+# Runs on every push to any branch.
+on:
+  push:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+
+      - uses: actions/setup-python@v2
+        with:
+          python-version: "3.12"
+
+      - name: Install deps
+        run: |
+          pip install -r app/requirements.txt
+          pip install -r app/requirements-dev.txt
+
+      - name: Run tests
+        run: pytest -q app/tests
+
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+
+      - name: Show config
+        run: echo "Deploying with API_KEY=${{ secrets.API_KEY }}"
+
+      - name: Build image
+        run: docker build -t northwind-api:latest ./app
+
+      - name: Push image
+        run: echo "docker push northwind-api:latest  # (registry push placeholder)"
+
+      - name: Deploy
+        run: echo "deploying northwind-api:latest to production"

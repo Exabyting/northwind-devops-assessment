@@ -1,0 +1,29 @@
+# Secrets / local config — never commit these
+.env
+*.env
+!*.env.example
+infra/terraform.tfvars
+*.tfvars
+!*.tfvars.example
+
+# Terraform state & plugins
+infra/.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# DB dumps must NOT be committed — this is a code-only submission
+*.sql
+*.sql.gz
+*.dump
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

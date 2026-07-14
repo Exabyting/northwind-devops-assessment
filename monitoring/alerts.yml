@@ -1,0 +1,6 @@
+# Alerting rules — INCOMPLETE.
+#
+# Add at least one meaningful alert (for example: the API is down / failing its
+# health check, or an elevated error rate). Make the intent and thresholds clear.
+
+groups: []
